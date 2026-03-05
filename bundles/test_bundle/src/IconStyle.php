@@ -2,7 +2,7 @@
 
 /**
  * @file
- * Contains Drupal\fontawesome_bundle\IconStyle
+ * Contains Drupal\test_bundle\IconStyle
  */
 
 namespace Drupal\test_bundle;

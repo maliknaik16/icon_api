@@ -26,7 +26,7 @@ class IconStyle {
   public static function determineIconStyle($icon_name) {
 
     // Get the path for the icons.yml file
-    $path = drupal_get_path('module', 'fontawesome_bundle') . '/metadata/icons.yml';
+    $path = \Drupal::service('extension.list.module')->getPath('fontawesome_bundle') . '/metadata/icons.yml';
 
     if(!file_exists($path)) {
       return 'fas';

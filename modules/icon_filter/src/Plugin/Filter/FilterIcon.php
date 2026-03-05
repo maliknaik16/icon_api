@@ -30,7 +30,7 @@ class FilterIcon extends FilterBase {
    * {@inheritdoc}
    */
   public function process($text, $langcode) {
-    $icons = array();
+    $icons = [];
 
     if (preg_match_all($this->icon_filter_regex, $text, $matches, PREG_SET_ORDER)) {
       foreach ($matches as $match) {
@@ -50,6 +50,6 @@ class FilterIcon extends FilterBase {
         }
       }
     }
-    return new FIlterProcessResult($text);
+    return new FilterProcessResult($text);
   }
 }

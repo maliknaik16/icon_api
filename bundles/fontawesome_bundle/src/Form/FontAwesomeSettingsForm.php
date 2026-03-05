@@ -80,7 +80,7 @@ class FontAwesomeSettingsForm extends ConfigFormBase {
     $form['external'] = [
       '#type' => 'details',
       '#tree' => TRUE,
-      '#title' => t('External File'),
+      '#title' => $this->t('External File'),
       '#open' => TRUE,
       '#collapsible' => TRUE,
       '#collapsed' => FALSE,
@@ -114,7 +114,7 @@ class FontAwesomeSettingsForm extends ConfigFormBase {
     $form['partial'] = [
       '#type' => 'details',
       '#tree' => TRUE,
-      '#title' => t('Partial File Configuration'),
+      '#title' => $this->t('Partial File Configuration'),
       '#open' => TRUE,
       '#collapsible' => TRUE,
       '#collapsed' => FALSE,
@@ -195,7 +195,7 @@ class FontAwesomeSettingsForm extends ConfigFormBase {
       ->set('use_brand', $values['partial']['use_brand'])
       ->save();
 
-    drupal_flush_all_caches();
+    \Drupal::service('cache_tags.invalidator')->invalidateAll();
 
     parent::submitForm($form, $form_state);
   }

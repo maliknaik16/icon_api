@@ -22,7 +22,7 @@ class FontAwesomeIconData {
       $icons = [];
 
       // Get the path for the icons.yml file
-      $path = drupal_get_path('module', 'fontawesome_bundle') . '/metadata/icons.yml';
+      $path = \Drupal::service('extension.list.module')->getPath('fontawesome_bundle') . '/metadata/icons.yml';
 
       // Check if the icons.yml file exists
       if (!file_exists($path)) {

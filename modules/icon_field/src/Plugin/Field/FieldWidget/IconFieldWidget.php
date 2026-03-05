@@ -46,7 +46,7 @@ class IconFieldWidget extends WidgetBase {
     $element += [
       '#type' => 'details',
       '#tree' => TRUE,
-      '#title' => t('Icon'),
+      '#title' => $this->t('Icon'),
       '#open' => TRUE,
       '#access' => $access,
     ];
@@ -54,7 +54,7 @@ class IconFieldWidget extends WidgetBase {
     $element['bundle'] = [
       '#title' => $this->t('Icon Bundle'),
       '#type' => 'textfield',
-      '#description' => t('Icon bundle machine name'), //t('Choose the icon bundle to display the icons using the autocomplete.'),
+      '#description' => $this->t('Icon bundle machine name'), //t('Choose the icon bundle to display the icons using the autocomplete.'),
       '#default_value' => $items[$delta]->get('bundle')->getValue(),
     ];
 
@@ -85,32 +85,32 @@ class IconFieldWidget extends WidgetBase {
 
     $element['wrapper'] = [
       '#type' => 'select',
-      '#title' => t('Icon Wrapper'),
-      '#description' => t('Choose an HTML element to wrap the icon with.'),
-      '#options' => array(
-        'i' => t('i'),
-        'span' => t('span'),
-      ),
+      '#title' => $this->t('Icon Wrapper'),
+      '#description' => $this->t('Choose an HTML element to wrap the icon with.'),
+      '#options' => [
+        'i' => $this->t('i'),
+        'span' => $this->t('span'),
+      ],
       '#default_value' => $items[$delta]->get('wrapper')->getValue(),
     ];
 
     $element['wrapper_class'] = [
       '#type' => 'textfield',
-      '#title' => t('Icon Wrapper Classes'),
-      '#description' => t('A space separated list of CSS classes.'),
+      '#title' => $this->t('Icon Wrapper Classes'),
+      '#description' => $this->t('A space separated list of CSS classes.'),
       '#default_value' => $items[$delta]->get('wrapper_class')->getValue(),
     ];
 
     $element['use_link'] = [
       '#type' => 'checkbox',
-      '#title' => t('Wrap Link around the Icon'),
-      '#description' => t('When checked wraps an anchor tag with the link from the next field.'),
+      '#title' => $this->t('Wrap Link around the Icon'),
+      '#description' => $this->t('When checked wraps an anchor tag with the link from the next field.'),
       '#default_value' => $items[$delta]->get('use_link')->getValue(),
     ];
 
     $element['icon_link'] = [
       '#type' => 'textfield',
-      '#title' => t('Icon Link'),
+      '#title' => $this->t('Icon Link'),
       '#default_value' => $items[$delta]->get('icon_link')->getValue(),
       '#states' => [
         'visible' => [
@@ -131,7 +131,7 @@ class IconFieldWidget extends WidgetBase {
     // Get the icon bundle list
     $icon_manager = \Drupal::service('plugin.manager.icon_bundle');
     $icon_definitions = $icon_manager->getDefinitions();
-    $icon_bundle = array();
+    $icon_bundle = [];
 
     foreach($icon_definitions as $icon_definition) {
       $icon_bundle[$icon_definition['autocomplete_route']] = $icon_definition['label'];
@@ -149,7 +149,6 @@ class IconFieldWidget extends WidgetBase {
    */
   public function updateIconField(array &$form, FormStateInterface $form_state) {
 
-    ksm($form);
     // Get the delta
     $delta = $form['#icon_field_delta'];
 
